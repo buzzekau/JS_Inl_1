@@ -6,7 +6,7 @@ const courses = [
         number: '101', // Kursnummer
         length: 35, // Antal dagar som kursen är
         delivery: ['classroom', 'distance'], // Om den finns tillgänglig som klassrum och eller distanskurs
-        image: 'URL TO BE ADDED', // En bild som representerar kursen
+        image: 'assets/images/javascript-foundations.svg', // En bild som representerar kursen
         startDate: '2027-01-18',
         endDate: '2027-02-26', // Datum då kursen är planerad att genomföras
         // En möjlighet att boka sig för kursen via klassrum eller distans
@@ -19,7 +19,7 @@ const courses = [
         number: '102', // Kursnummer
         length: 40, // Antal dagar som kursen är
         delivery: ['classroom', 'distance'], // Om den finns tillgänglig som klassrum och eller distanskurs
-        image: 'URL TO BE ADDED', // En bild som representerar kursen
+        image: 'assets/images/javascript-advanced.svg', // En bild som representerar kursen
         startDate: '2027-03-01',
         endDate: '2027-04-09', // Datum då kursen är planerad att genomföras
         // En möjlighet att boka sig för kursen via klassrum eller distans
@@ -32,7 +32,7 @@ const courses = [
         number: '201', // Kursnummer
         length: 30, // Antal dagar som kursen är
         delivery: ['distance'], // Om den finns tillgänglig som klassrum och eller distanskurs
-        image: 'URL TO BE ADDED', // En bild som representerar kursen
+        image: 'assets/images/react-fundamentals.svg', // En bild som representerar kursen
         startDate: '2027-04-12',
         endDate: '2027-05-21', // Datum då kursen är planerad att genomföras
         // En möjlighet att boka sig för kursen via klassrum eller distans
@@ -45,7 +45,7 @@ const courses = [
         number: '202', // Kursnummer
         length: 30, // Antal dagar som kursen är
         delivery: ['distance'], // Om den finns tillgänglig som klassrum och eller distanskurs
-        image: 'URL TO BE ADDED', // En bild som representerar kursen
+        image: 'assets/images/react-advanced.svg', // En bild som representerar kursen
         startDate: '2027-05-24',
         endDate: '2027-07-02', // Datum då kursen är planerad att genomföras
         // En möjlighet att boka sig för kursen via klassrum eller distans
@@ -58,7 +58,7 @@ const courses = [
         number: '301', // Kursnummer
         length: 30, // Antal dagar som kursen är
         delivery: ['distance'], // Om den finns tillgänglig som klassrum och eller distanskurs
-        image: 'URL TO BE ADDED', // En bild som representerar kursen
+        image: 'assets/images/node-fundamentals.svg', // En bild som representerar kursen
         startDate: '2027-07-05',
         endDate: '2027-08-13', // Datum då kursen är planerad att genomföras
         // En möjlighet att boka sig för kursen via klassrum eller distans
@@ -71,7 +71,7 @@ const courses = [
         number: '302', // Kursnummer
         length: 30, // Antal dagar som kursen är
         delivery: ['distance'], // Om den finns tillgänglig som klassrum och eller distanskurs
-        image: 'URL TO BE ADDED', // En bild som representerar kursen
+        image: 'assets/images/node-advanced.svg', // En bild som representerar kursen
         startDate: '2027-08-16',
         endDate: '2027-09-24', // Datum då kursen är planerad att genomföras
         // En möjlighet att boka sig för kursen via klassrum eller distans
@@ -84,7 +84,7 @@ const courses = [
         number: '401', // Kursnummer
         length: 60, // Antal dagar som kursen är
         delivery: ['classroom', 'distance'], // Om den finns tillgänglig som klassrum och eller distanskurs
-        image: 'URL TO BE ADDED', // En bild som representerar kursen
+        image: 'assets/images/full-stack-javascript.svg', // En bild som representerar kursen
         startDate: '2027-09-27',
         endDate: '2027-12-17', // Datum då kursen är planerad att genomföras
         // En möjlighet att boka sig för kursen via klassrum eller distans
@@ -97,7 +97,7 @@ const courses = [
         number: '501', // Kursnummer
         length: 45, // Antal dagar som kursen är
         delivery: ['classroom', 'distance'], // Om den finns tillgänglig som klassrum och eller distanskurs
-        image: 'URL TO BE ADDED', // En bild som representerar kursen
+        image: 'assets/images/javascript-blockchain.svg', // En bild som representerar kursen
         startDate: '2028-01-03',
         endDate: '2028-03-03', // Datum då kursen är planerad att genomföras
         // En möjlighet att boka sig för kursen via klassrum eller distans
@@ -110,7 +110,7 @@ const courses = [
         number: '601', // Kursnummer
         length: 30, // Antal dagar som kursen är
         delivery: ['distance'], // Om den finns tillgänglig som klassrum och eller distanskurs
-        image: 'URL TO BE ADDED', // En bild som representerar kursen
+        image: 'assets/images/javascript-testing.svg', // En bild som representerar kursen
         startDate: '2028-03-06',
         endDate: '2028-04-14', // Datum då kursen är planerad att genomföras
         // En möjlighet att boka sig för kursen via klassrum eller distans
@@ -123,10 +123,12 @@ const courses = [
         number: '701', // Kursnummer
         length: 30, // Antal dagar som kursen är
         delivery: ['distance'], // Om den finns tillgänglig som klassrum och eller distanskurs 
-        image: 'URL TO BE ADDED', // En bild som representerar kursen
+        image: 'assets/images/javascript-performance.svg', // En bild som representerar kursen 
         startDate: '2028-04-17',
         endDate: '2028-05-26', // Datum då kursen är planerad att genomföras
         // En möjlighet att boka sig för kursen via klassrum eller distans
         isPopular: false,
     },
 ];
+
+export default courses;

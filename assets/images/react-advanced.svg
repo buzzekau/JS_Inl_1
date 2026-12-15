@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">React Advanced</title>
+  <desc id="desc">An advanced React component network with connected nodes.</desc>
+  <rect width="640" height="360" rx="24" fill="#0f1d31"/>
+  <g stroke="#61dafb" stroke-width="8" fill="none">
+    <line x1="320" y1="170" x2="155" y2="95"/>
+    <line x1="320" y1="170" x2="485" y2="95"/>
+    <line x1="320" y1="170" x2="155" y2="245"/>
+    <line x1="320" y1="170" x2="485" y2="245"/>
+  </g>
+  <g fill="#61dafb">
+    <circle cx="320" cy="170" r="42"/>
+    <circle cx="155" cy="95" r="24"/>
+    <circle cx="485" cy="95" r="24"/>
+    <circle cx="155" cy="245" r="24"/>
+    <circle cx="485" cy="245" r="24"/>
+  </g>
+  <text x="320" y="188" text-anchor="middle" fill="#0f1d31" font-family="Arial, sans-serif" font-size="38" font-weight="700">R</text>
+  <text x="320" y="328" text-anchor="middle" fill="#61dafb" font-family="Arial, sans-serif" font-size="28" font-weight="700">REACT ADVANCED</text>
+</svg>

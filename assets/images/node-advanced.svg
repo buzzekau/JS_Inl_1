@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Node.js Advanced</title>
+  <desc id="desc">Three connected server nodes representing advanced backend architecture.</desc>
+  <rect width="640" height="360" rx="24" fill="#263238"/>
+  <g stroke="#77b255" stroke-width="10" fill="none">
+    <line x1="320" y1="165" x2="170" y2="95"/>
+    <line x1="320" y1="165" x2="470" y2="95"/>
+    <line x1="320" y1="165" x2="320" y2="265"/>
+  </g>
+  <g fill="#77b255">
+    <circle cx="320" cy="165" r="55"/>
+    <circle cx="170" cy="95" r="38"/>
+    <circle cx="470" cy="95" r="38"/>
+    <circle cx="320" cy="265" r="38"/>
+  </g>
+  <text x="320" y="184" text-anchor="middle" fill="#263238" font-family="Arial, sans-serif" font-size="42" font-weight="700">API</text>
+  <text x="320" y="328" text-anchor="middle" fill="#77b255" font-family="Arial, sans-serif" font-size="28" font-weight="700">NODE ADVANCED</text>
+</svg>

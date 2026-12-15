@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">JavaScript for Blockchain</title>
+  <desc id="desc">Linked blockchain blocks containing JavaScript code.</desc>
+  <rect width="640" height="360" rx="24" fill="#1a2435"/>
+  <g fill="#f4b942" stroke="#fff" stroke-width="6">
+    <rect x="88" y="118" width="124" height="124" rx="18"/>
+    <rect x="258" y="118" width="124" height="124" rx="18"/>
+    <rect x="428" y="118" width="124" height="124" rx="18"/>
+  </g>
+  <g stroke="#f4b942" stroke-width="12">
+    <line x1="212" y1="180" x2="258" y2="180"/>
+    <line x1="382" y1="180" x2="428" y2="180"/>
+  </g>
+  <g fill="#1a2435" font-family="Arial, sans-serif" font-size="42" font-weight="700" text-anchor="middle">
+    <text x="150" y="193">JS</text>
+    <text x="320" y="193">{ }</text>
+    <text x="490" y="193">₿</text>
+  </g>
+  <text x="320" y="308" text-anchor="middle" fill="#f4b942" font-family="Arial, sans-serif" font-size="28" font-weight="700">JAVASCRIPT + BLOCKCHAIN</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Node.js Fundamentals</title>
+  <desc id="desc">A green Node.js hexagon with a server and connection symbol.</desc>
+  <rect width="640" height="360" rx="24" fill="#edf5e7"/>
+  <polygon points="320,45 458,125 458,285 320,365 182,285 182,125" fill="#77b255" transform="translate(0 -20)"/>
+  <polygon points="320,75 425,135 425,255 320,315 215,255 215,135" fill="#263238"/>
+  <text x="320" y="205" text-anchor="middle" fill="#77b255" font-family="Arial, sans-serif" font-size="66" font-weight="700">JS</text>
+  <text x="320" y="342" text-anchor="middle" fill="#263238" font-family="Arial, sans-serif" font-size="28" font-weight="700">NODE FUNDAMENTALS</text>
+</svg>

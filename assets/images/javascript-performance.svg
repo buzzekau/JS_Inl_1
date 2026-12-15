@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">JavaScript Performance Optimization</title>
+  <desc id="desc">A speed gauge and lightning bolt representing faster JavaScript.</desc>
+  <rect width="640" height="360" rx="24" fill="#202938"/>
+  <path d="M170 242a150 150 0 0 1 300 0" fill="none" stroke="#596579" stroke-width="30" stroke-linecap="round"/>
+  <path d="M170 242a150 150 0 0 1 116-138" fill="none" stroke="#f4b942" stroke-width="30" stroke-linecap="round"/>
+  <path d="M320 240l76-112-42 104h52l-98 86 30-78z" fill="#fff"/>
+  <text x="320" y="328" text-anchor="middle" fill="#f4b942" font-family="Arial, sans-serif" font-size="28" font-weight="700">PERFORMANCE OPTIMIZATION</text>
+</svg>

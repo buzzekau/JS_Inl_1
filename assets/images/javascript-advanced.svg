@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">JavaScript Advanced</title>
+  <desc id="desc">A JavaScript code card with a gear symbol representing advanced concepts.</desc>
+  <rect width="640" height="360" rx="24" fill="#202734"/>
+  <circle cx="320" cy="170" r="118" fill="#f4b942"/>
+  <circle cx="320" cy="170" r="68" fill="#202734"/>
+  <g fill="#f4b942">
+    <rect x="301" y="35" width="38" height="58" rx="8"/>
+    <rect x="301" y="247" width="38" height="58" rx="8"/>
+    <rect x="185" y="151" width="58" height="38" rx="8"/>
+    <rect x="397" y="151" width="58" height="38" rx="8"/>
+  </g>
+  <text x="320" y="187" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="58" font-weight="700">JS</text>
+  <text x="320" y="328" text-anchor="middle" fill="#f4b942" font-family="Arial, sans-serif" font-size="28" font-weight="700">ADVANCED</text>
+</svg>

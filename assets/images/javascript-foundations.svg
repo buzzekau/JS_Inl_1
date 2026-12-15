@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">JavaScript Foundations</title>
+  <desc id="desc">A yellow JavaScript code tile with bracket symbols.</desc>
+  <rect width="640" height="360" rx="24" fill="#f4b942"/>
+  <rect x="210" y="56" width="220" height="220" rx="28" fill="#2f3847"/>
+  <text x="320" y="185" text-anchor="middle" fill="#f4b942" font-family="Arial, sans-serif" font-size="104" font-weight="700">{ }</text>
+  <text x="320" y="318" text-anchor="middle" fill="#202734" font-family="Arial, sans-serif" font-size="30" font-weight="700">FOUNDATIONS</text>
+</svg>

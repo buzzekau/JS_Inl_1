@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">JavaScript Testing and Debugging</title>
+  <desc id="desc">A debugging bug and test checkmark on a code panel.</desc>
+  <rect width="640" height="360" rx="24" fill="#f3f6fa"/>
+  <rect x="86" y="58" width="468" height="220" rx="16" fill="#343a40"/>
+  <g fill="#d8dde3">
+    <rect x="118" y="92" width="180" height="14" rx="7"/>
+    <rect x="118" y="126" width="294" height="14" rx="7"/>
+    <rect x="118" y="160" width="240" height="14" rx="7"/>
+    <rect x="118" y="194" width="318" height="14" rx="7"/>
+  </g>
+  <circle cx="474" cy="206" r="72" fill="#4caf50"/>
+  <path d="M438 206l24 24 48-52" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="330" text-anchor="middle" fill="#343a40" font-family="Arial, sans-serif" font-size="28" font-weight="700">TESTING + DEBUGGING</text>
+</svg>
