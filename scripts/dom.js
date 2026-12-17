@@ -1,6 +1,7 @@
-export const createCard = () => {
+export const createCard = (title) => {
     const card = document.createElement('div');
     card.classList.add('card');
+    card.setAttribute('title', title); 
     return card;
 };
 
@@ -15,4 +16,13 @@ export const createTitle = (title) => {
     const h3 = document.createElement('h3');
     h3.textContent = title;
     return h3;
+}
+
+export const addImageNavigationClickHandler = (cards, url) => {
+    cards.map((card) => {
+        const name = card.getAttribute('title');
+        card.addEventListener('click', () => {
+            location.href = `${url}?course-title=${name}`; 
+        });
+    });
 }
