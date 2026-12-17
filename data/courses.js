@@ -131,4 +131,10 @@ const courses = [
     },
 ];
 
-export default courses;
+export const listAllCourses = () => {
+    return courses;
+}
+
+export const listPopularCourses = () => {
+    return courses.filter(course => course.isPopular); 
+}
