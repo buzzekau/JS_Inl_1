@@ -4,6 +4,7 @@
   --color-text: #000000;
   --color-text-muted: #313131;
   --color-primary: #0f00db;
+  --color-secondary: #db7500;
 
   --font-family: "Inter", system-ui, -apple-system, sans-serif;
   --font-size: 1rem;
@@ -15,19 +16,3 @@
   --transition-smooth: all 0.3s ease-in-out;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #000000; 
-    --color-surface: #1a1a1a;
-    --color-text: #ffffff;
-    --color-text-muted: #cccccc;
-    --color-primary: #0f00db;
-  }
-}
-
-/* Reduce motion for users who prefer it */
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    transition: none;
-  }
-}

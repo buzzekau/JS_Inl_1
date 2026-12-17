@@ -1,22 +1,14 @@
+import { createCard, createImage, createTitle } from "../scripts/dom.js";
+
 import courses from "../data/courses.js";
 
 const coursesPopular = document.querySelector('#courses-popular');
 const coursesOverview = document.querySelector('#courses-overview'); 
 
 const initApp = () => {
-    // load all courses
-    loadCoursesOverview(); 
-    // load popular courses
-    // loadCoursesPopular(); 
+    displayCourseOverview(courses); 
 }; 
 
-// Load all courses
-const loadCoursesOverview = () => {
-    // get list of courses 
-    const courseList = courses;
-    // send courses to display function
-    displayCourseOverview(courseList); 
-};
 
 // display all courses
 const displayCourseOverview = (courses) => {  // send with courses as parameter, because the paramenter is used in the function
@@ -38,24 +30,7 @@ const displayCourseOverview = (courses) => {  // send with courses as parameter,
     });
 }
 
-const createCard = () => {
-    const card = document.createElement('div');
-    card.classList.add('card');
-    return card;
-};
 
-const createImage = (src, alt) => {
-    const image = document.createElement('img');
-    image.setAttribute('src', src);
-    image.setAttribute('alt', alt);
-    return image;
-}
-
-const createTitle = (title) => {
-    const h3 = document.createElement('h3');
-    h3.textContent = title;
-    return h3;
-}
 
 // display popular courses
 const displayCoursesPopular = (courses) => {
