@@ -1,4 +1,5 @@
 import { getCourse } from "../../data/courses.js"; 
+import { submitRegistrationForm, submitLoginForm } from "../../data/customers.js";
 
 const detailsArea = document.querySelector('#course-details');
 const enrollmentFormsArea = document.querySelector('#enrollment-forms');
@@ -9,13 +10,24 @@ const initApp = () => {
 
     detailsArea.innerHTML = createDisplay(course); // Display the course details in the details area
 
-    document.addEventListener("click", (event) => {
-    if (event.target.id === "create-account-button") {
-        registerForCourse(course);}
-    if (event.target.id === "log-in-button") {
-        logInForm();
-    }
-});
+    document.addEventListener("click", (event) => { // Listen for click events on the document
+        if (event.target.id === "create-account-button") {
+            displayRegisterForm(course);
+        } 
+        if (event.target.id === "log-in-button") {
+            displayLogInForm();
+        }
+    });
+
+    enrollmentFormsArea.addEventListener("submit", (event) => {
+        event.preventDefault(); // Prevent the default form submission behavior
+        const form = event.target; // Get the form that was submitted
+        if (form.id === "registration-form") {
+            submitRegistrationForm(form); // Handle registration form submission
+        } else if (form.id === "login-form") {
+            submitLoginForm(form); // Handle login form submission
+        }
+    });
 };
 
 function createDisplay(course) {
@@ -49,7 +61,7 @@ function createDisplay(course) {
     return html;
 }
 
-function registerForCourse(course) {
+function displayRegisterForm(course) {
     const attendanceOptions = 
         course.delivery.includes("classroom") && course.delivery.includes("distance") 
         ?  '<option value="classroom">Classroom</option><option value="distance">Distance</option>'
@@ -100,13 +112,13 @@ function registerForCourse(course) {
                 <span>I confirm that I want to create an account.</span>
             </div>
 
-            <button type="submit" class="btn-enroll">Register</button>
+            <button type="submit" class="btn-enroll" id="submit-register">Register</button>
         </form>
      `;
     enrollmentFormsArea.innerHTML = html;
 };
 
-function logInForm() {
+function displayLogInForm() {
     enrollmentFormsArea.innerHTML = `
         <form id="login-form">
             <h3>Log in to your account</h3>
@@ -116,7 +128,7 @@ function logInForm() {
             <label for="loginPassword">Password: * </label>
             <input type="password" id="loginPassword" name="loginPassword" required>
 
-            <button type="submit" class="btn-enroll">Log In</button>
+            <button type="submit" class="btn-enroll" id="submit-login">Log In</button>
         </form>
      `;
 };
