@@ -15,7 +15,7 @@ const initApp = () => {
             displayRegisterForm(course);
         } 
         if (event.target.id === "log-in-button") {
-            displayLogInForm();
+            displayLogInForm(course);
         }
     });
 
@@ -72,6 +72,9 @@ function displayRegisterForm(course) {
     const html = `
         <form id="registration-form">
             <h3>Register for this course & create an account</h3>
+            
+            <label for="courseRegistration">Course Registration: * </label>
+            <input type="text" id="courseRegistration" name="courseRegistration" value="${course.title}">
                     
             <label for="lastName">Last Name: * </label>
             <input type="text" id="lastName" name="lastName" required>
@@ -118,10 +121,25 @@ function displayRegisterForm(course) {
     enrollmentFormsArea.innerHTML = html;
 };
 
-function displayLogInForm() {
-    enrollmentFormsArea.innerHTML = `
+function displayLogInForm(course) {
+    const attendanceOptions = 
+        course.delivery.includes("classroom") && course.delivery.includes("distance") 
+        ?  '<option value="classroom">Classroom</option><option value="distance">Distance</option>'
+        :  '<option value="distance">Distance</option>';
+    
+        enrollmentFormsArea.innerHTML = `
         <form id="login-form">
-            <h3>Log in to your account</h3>
+            <h3>Register for this course via logging in to your account</h3>
+
+            <label for="loginCourseRegistration">Course Registration: * </label>
+            <input type="text" id="loginCourseRegistration" name="loginCourseRegistration" value="${course.title}">
+            
+            <label for="loginAttendance">Attendance: * </label>
+            <select id="loginAttendance" name="loginAttendance" required>
+                <option value="" placeholder="Select attendance">Select attendance</option>
+                ${attendanceOptions}
+            </select>
+
             <label for="loginEmail">Email: * </label>
             <input type="email" id="loginEmail" name="loginEmail" required>
 
