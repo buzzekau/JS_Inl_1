@@ -1,0 +1,102 @@
+// import courses array 
+import { courses } from "../../data/courses.js";
+
+const addCourseSection = document.querySelector("#addCourseSection");
+
+const initApp = () => {
+    displayAddCourseForm();
+}
+
+const displayAddCourseForm = () => {
+    if (!localStorage.getItem("courses")) {
+        localStorage.setItem("courses", JSON.stringify(courses));
+    }
+    
+    createAddCourseForm();
+}
+
+const createAddCourseForm = () => {
+    const form = document.createElement("form");
+
+    const id = courses.length + 1; 
+
+    form.setAttribute("id", "addCourseForm");
+    form.innerHTML = `
+        <h3>Manage Courses</h3>
+        <p>Here you can add a new course.</p>
+
+        <label for="id">Course ID (will be auto-generated): * </label>
+        <input type="number" id="id" name="id" value="${id}" required>
+
+        <label for="title">Course Title: * </label>
+        <input type="text" id="title" name="title" placeholder="Web History" required>
+
+        <label for="description">Course Description: * </label>
+        <textarea id="description" name="description" placeholder="This is a course about..." required></textarea>
+
+        <label for="number">Course Number: * </label>
+        <input type="text" id="number" name="number" placeholder="101" required>
+
+        <label for="length">Course Length (days): * </label>
+        <input type="number" id="length" name="length" placeholder="30" required>
+
+        <label for="delivery">Course Delivery: * </label>
+        <select id="delivery" name="delivery" required>
+            <option value="">Select delivery method</option>
+            <option value="classroom">Classroom</option>
+            <option value="distance">Distance</option>
+        </select>
+
+        <label for="image">Course Image: * </label>
+        <input type="text" id="image" name="image" placeholder="../../assets/images/course-image.svg" required>
+        
+        <label for="startDate">Course Start Date: * </label>
+        <input type="date" id="startDate" name="startDate" placeholder="2027-06-01" required>
+
+        <label for="endDate">Course End Date: * </label>
+        <input type="date" id="endDate" name="endDate" placeholder="2027-07-01" required>
+
+        <label for="isPopular">Is Popular: * </label>
+        <select id="isPopular" name="isPopular" required>
+            <option value="">Select popularity</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+
+        <label for="price">Course Price (in SEK): </label>
+        <input type="number" id="price" name="price" placeholder="9950">
+
+        <button type="submit" class="btn">Add Course</button>
+    `;
+
+    addCourseSection.appendChild(form);
+}
+
+const saveAddCourseForm = (event) => {
+    event.preventDefault();
+
+    const form = document.querySelector("#addCourseForm");
+
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    // check if course number is already taken
+    if (courses.find(course => course.number === data.number)) {
+        alert("Course number is already taken. Please choose a different number.");
+        return;
+    }
+    
+    localStorage.setItem("courses", JSON.stringify([...courses, data]));
+
+    courses.push(data); 
+
+    form.reset();    
+
+    alert("Course added successfully! Have a look at the course section.");
+
+    window.location.href = "../courses/courses.html";
+}
+
+addEventListener('DOMContentLoaded', initApp);
+addEventListener('submit', saveAddCourseForm);
+

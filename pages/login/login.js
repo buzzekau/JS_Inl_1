@@ -3,7 +3,7 @@ const initApp = () => {}
 const loggingIn = (e) => {
     e.preventDefault(); 
 
-    const form = document.getElementById("logging-in-form");
+    const form = document.querySelector("#loggingInForm");
 
     const formData = new FormData(form); 
     const data = Object.fromEntries(formData.entries()); 

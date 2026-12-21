@@ -1,4 +1,4 @@
-const courses = [
+export const courses = [
     {
         id: 1,
         title: 'JavaScript Foundations', // Kurstitel
@@ -131,15 +131,25 @@ const courses = [
     },
 ];
 
+const storedCourses = JSON.parse(localStorage.getItem("courses"))
+
 export const getCourse = (title) => {
   const course = courses.find((course) => course.title === title);
   return course === undefined ? null : course;
 };
 
 export const listAllCourses = () => {
-    return courses;
-}
+    // load coureses via localStorage
+    if (storedCourses) {
+        return storedCourses;
+    } else {
+        return courses;
+    }
+};
 
 export const listPopularCourses = () => {
+    if (storedCourses) {
+        return storedCourses.filter(course => course.isPopular);
+    }
     return courses.filter(course => course.isPopular); 
 }
