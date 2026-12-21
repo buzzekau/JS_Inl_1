@@ -19,6 +19,8 @@ export const submitRegistrationForm = (form) => {
     // Save the current customer to local storage
     localStorage.setItem("currentCustomerEmail", data.email);
 
+    alert("You have successfully registered for this course and created an account. Please check your dashboard for the course registration details.");
+
     // link to a new page after successful registration (e.g., a user dashboard or confirmation page)
     window.location.href = "../user-dashboard/user-dashboard.html"; // Redirect to the user dashboard page
 
@@ -30,7 +32,7 @@ export const submitLoginForm = (form) => {
     const data = Object.fromEntries(formData.entries());
 
     // changing data to accommodate multiple course registrations & attendance options by converting the courseRegistration string to an array
-    const coursesRegistred = [{title: data.loginCourseRegistration, attendance: data.loginAttendance}];   
+    const coursesRegistred = {title: data.loginCourseRegistration, attendance: data.loginAttendance};   
 
     // Retrieve the customers array from local storage
     const customers = JSON.parse(localStorage.getItem("customers")); // Retrieve customers from local storage
@@ -44,18 +46,35 @@ export const submitLoginForm = (form) => {
     
     // if a matching customer is found, check if the course title & attendance matches the one in the form
     } else if (customer && customer.courseRegistration.find(course => course.title === data.loginCourseRegistration && course.attendance === data.loginAttendance)) { 
+        alert("You are already registered for this course. Find an overview of your registered courses in your dashboard.");
         window.location.href = "../user-dashboard/user-dashboard.html"; // Redirect to the user dashboard page
     
-    // if a matching customer is found, but the course title or attendance does not match, it indicates a new registration for a different course.
-    } else {
+    // if a matching customer is found, the course title matches the existing entry, but the attendance does not match, it indicates an update.
+    } else if (customer && customer.courseRegistration.find(course => course.title === data.loginCourseRegistration && course.attendance !== data.loginAttendance)) {
+        
+        customer.courseRegistration.find(course => course.title === data.loginCourseRegistration).attendance = data.loginAttendance; // Update the attendance option for the existing course registration
+               // save the updated customers array to local storage
+        localStorage.setItem("customers", JSON.stringify(customers));
+        // Save the current customer's email to local storage
+        localStorage.setItem("currentCustomerEmail", data.loginEmail);
+        alert("You are already registered for this course with a different attendance option. Please check your dashboard for the updated registration.");
+        window.location.href = "../user-dashboard/user-dashboard.html"; // Redirect to the user dashboard page
+
+    // if a matching customer is found, but the course title does not match, it indicates a new registration for a different course.
+    } else if (customer && !customer.courseRegistration.find(course => course.title === data.loginCourseRegistration)) {
+
+
         // an additional course title should be added to the existing customer array
-        customer.courseRegistration.push({title: data.loginCourseRegistration, attendance: data.loginAttendance}); // Add the new course title to the existing customer's courseRegistration array
+        customer.courseRegistration.push(coursesRegistred); // Add the new course title to the existing customer's courseRegistration array
         // save the updated customers array to local storage
         localStorage.setItem("customers", JSON.stringify(customers));
         // Save the current customer's email to local storage
         localStorage.setItem("currentCustomerEmail", data.loginEmail);
+        alert("You have successfully registered for a new course. Please check your dashboard for the updated course registration.");
         // the user should be redirected to the dashboard.
         window.location.href = "../user-dashboard/user-dashboard.html"; // Redirect to the user dashboard page
+        
     }
 }
+
 
