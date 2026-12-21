@@ -35,7 +35,7 @@ nav ul {
 }
 
 /* the third li needs to be a different color */
-nav ul li:nth-child(3) {
+nav ul li:nth-child(4) {
     background-color: var(--color-secondary);
 }
 
@@ -86,7 +86,7 @@ form {
     border-radius: var(--radius-card);
 }
 
-.btn-enroll {
+.btn {
     background-color: var(--color-primary);
     color: var(--color-bg);
     padding: var(--spacing-unit);

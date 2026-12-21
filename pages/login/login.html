@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/style.css">
+    <script type="module" src="login.js" defer></script>
+    <title>Login</title>
+</head>
+<body>
+    <header>
+        <h1>Westcoast Education</h1>
+        <nav>
+            <ul>
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../courses/courses.html">Courses</a></li>
+                <li><a href="../login/login.html">Login</a></li>
+                <li><a href="../admin/admin.html">Admin area</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Login</h2>
+            <form id="logging-in-form">
+                <label for="loggingInEmail">Email: * </label>
+                <input type="email" id="loggingInEmail" name="loggingInEmail" required>
+
+                <label for="loggingInPassword">Password: * </label>
+                <input type="password" id="loggingInPassword" name="loggingInPassword" required>
+
+                <button class="btn" type="submit">Login</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

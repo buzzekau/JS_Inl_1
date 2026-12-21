@@ -1,8 +1,10 @@
 const userCoursesSection = document.getElementById("user-courses");
+const logoutLink = document.querySelector('a[href="../login/login.html"]');
 
 const initApp = () => {
     // Initialize the user dashboard
     displayUserCourses();
+    displayLogoutLink();
 };
 
 const displayUserCourses = () => { 
@@ -25,6 +27,17 @@ const displayUserCourses = () => {
     } else {
         window.location.href = "../courses/courses.html"; // Redirect to course page if no customer found  
     }   
+}
+
+const displayLogoutLink = () => {
+    logoutLink.innerText = "Logout";
+    logoutLink.href = "../../index.html"; 
+    logoutLink.addEventListener("click", handleLogout);
+}
+
+const handleLogout = () => {
+    localStorage.removeItem("currentCustomerEmail");
+    alert("You have successfully logged out and will be redirected to our home page.");
 }
 
 document.addEventListener("DOMContentLoaded",initApp);

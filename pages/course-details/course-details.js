@@ -53,8 +53,8 @@ function createDisplay(course) {
                 <h3>Register for this course</h3>
                 <p>To register, please create a new account or log in if you already have one.</p>
                 <div>
-                    <button class="btn-enroll" id="create-account-button">Create account</button>
-                    <button class="btn-enroll" id="log-in-button">Log in</button>
+                    <button class="btn" id="create-account-button">Create account</button>
+                    <button class="btn" id="log-in-button">Log in</button>
                 </div>
             </section>
         `;
@@ -115,7 +115,7 @@ function displayRegisterForm(course) {
                 <span>I confirm that I want to create an account.</span>
             </div>
 
-            <button type="submit" class="btn-enroll" id="submit-register">Register</button>
+            <button type="submit" class="btn" id="submit-register">Register</button>
         </form>
      `;
     enrollmentFormsArea.innerHTML = html;
@@ -146,7 +146,7 @@ function displayLogInForm(course) {
             <label for="loginPassword">Password: * </label>
             <input type="password" id="loginPassword" name="loginPassword" required>
 
-            <button type="submit" class="btn-enroll" id="submit-login">Log In</button>
+            <button type="submit" class="btn" id="submit-login">Log In</button>
         </form>
      `;
 };
