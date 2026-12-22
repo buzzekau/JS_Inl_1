@@ -1,4 +1,4 @@
-const customers = [];
+export const customers = [];
 
 export const submitRegistrationForm = (form) => {
 

@@ -1,10 +1,35 @@
 // import courses array 
 import { courses } from "../../data/courses.js";
+import { customers } from "../../data/customers.js";
 
-const addCourseSection = document.querySelector("#addCourseSection");
+const adminOptionsSection = document.querySelector("#adminOptionsSection");
+const addAdminOptionsSection = document.querySelector("#addAdminOptionsSection");
 
 const initApp = () => {
-    displayAddCourseForm();
+    displayAdminOptions();
+}
+
+const displayAdminOptions = () => {
+    const html = `
+        <section class="card-course-details">
+            <h3>Your Admin Options</h3>
+            <p>You can either add a new course or view a list of participants.</p>
+            <div>
+                <button class="btn" id="addNewCourseBtn">Add New Course</button>
+                <button class="btn" id="viewListOfParticipantsBtn">View List of Participants</button>
+            </div>
+        </section>
+        `;
+    adminOptionsSection.innerHTML = html;
+};
+
+const displayOptions = (event) => {
+    if (event.target.id === "addNewCourseBtn") {
+        displayAddCourseForm();
+    }
+    if (event.target.id === "viewListOfParticipantsBtn") {
+        displayListOfParticipants();
+    }
 }
 
 const displayAddCourseForm = () => {
@@ -68,7 +93,7 @@ const createAddCourseForm = () => {
         <button type="submit" class="btn">Add Course</button>
     `;
 
-    addCourseSection.appendChild(form);
+    addAdminOptionsSection.replaceChildren(form);
 }
 
 const saveAddCourseForm = (event) => {
@@ -105,6 +130,44 @@ const saveAddCourseForm = (event) => {
     window.location.href = "../courses/courses.html";
 }
 
+const displayListOfParticipants = () => {
+    const html = `
+        <section id="listOfParticipants" class="card-course-details">
+            <h3>List of Participants</h3>
+            <p>Here you can view a list of participants who have registered for courses.</p>
+        </section>
+    `;
+    addAdminOptionsSection.innerHTML = html;
+
+    const listOfParticipants = document.querySelector("#listOfParticipants");
+    
+ if (localStorage.getItem("customers")) {
+        const storedCustomers = JSON.parse(localStorage.getItem("customers"));
+        storedCustomers.forEach(customer => {
+            const customerInfo = document.createElement("div");
+            customerInfo.classList.add("card-course-details");
+            customerInfo.innerHTML = `
+                <h4>${customer.firstName} ${customer.lastName}</h4>
+                <p>Email: ${customer.email}</p>
+                <p>Registered Courses: ${customer.courseRegistration.map(course => `${course.title} (${course.attendance})`).join(", ")}</p>
+            `;
+            listOfParticipants.appendChild(customerInfo);
+        });
+    } else {
+        customers.map(customer => {
+        const customerInfo = document.createElement("div");
+        customerInfo.classList.add("card-course-details");
+        customerInfo.innerHTML = `
+            <h4>${customer.firstName} ${customer.lastName}</h4>
+            <p>Email: ${customer.email}</p>
+            <p>Registered Courses: ${customer.courseRegistration.map(course => `${course.title} (${course.attendance})`).join(", ")}</p>
+        `;
+        listOfParticipants.appendChild(customerInfo);
+        });
+    };
+};
+
 addEventListener('DOMContentLoaded', initApp);
+addEventListener('click', displayOptions)
 addEventListener('submit', saveAddCourseForm);
 
