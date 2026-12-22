@@ -1,14 +1,15 @@
+import { getCustomers } from "../../data/customers.js";
+
 const userCoursesSection = document.getElementById("user-courses");
 const logoutLink = document.querySelector('a[href="../login/login.html"]');
 
 const initApp = () => {
-    // Initialize the user dashboard
     displayUserCourses();
     displayLogoutLink();
 };
 
 const displayUserCourses = () => { 
-    const customers = JSON.parse(localStorage.getItem("customers"));
+    const customers = getCustomers();
     const email = localStorage.getItem("currentCustomerEmail");
     const currentCustomer = customers.find(customer => customer.email === email);
 
@@ -25,7 +26,7 @@ const displayUserCourses = () => {
             </ul>
         `;
     } else {
-        window.location.href = "../courses/courses.html"; // Redirect to course page if no customer found  
+        window.location.href = "../courses/courses.html"; 
     }   
 }
 

@@ -21,13 +21,11 @@ const initApp = () => {
 const displayCourses = (courses, container) => {
     container.append(...mapCourses(courses));
     
-    // Add click event listener to card to navigate to course details page
     const card = Array.from(document.querySelectorAll('.card'));
     addImageNavigationClickHandler(card, '../course-details/course-details.html');
 }
 
 const mapCourses = (courses) => {
-
     return courses.map((course) => {
         const courseCard = createCard(course.title);
         const courseImage = createImage(course.image, course.title);

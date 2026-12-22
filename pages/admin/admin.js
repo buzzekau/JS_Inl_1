@@ -1,4 +1,3 @@
-// import courses array 
 import { courses } from "../../data/courses.js";
 import { customers } from "../../data/customers.js";
 
@@ -26,17 +25,12 @@ const displayAdminOptions = () => {
 const displayOptions = (event) => {
     if (event.target.id === "addNewCourseBtn") {
         displayAddCourseForm();
-    }
-    if (event.target.id === "viewListOfParticipantsBtn") {
+    } else if (event.target.id === "viewListOfParticipantsBtn") {
         displayListOfParticipants();
     }
-}
+};
 
 const displayAddCourseForm = () => {   
-    createAddCourseForm();
-}
-
-const createAddCourseForm = () => {    
     if (!localStorage.getItem("courses")) {
         localStorage.setItem("courses", JSON.stringify(courses));
     }
@@ -103,17 +97,12 @@ const saveAddCourseForm = (event) => {
 
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
-    data.delivery = formData.getAll("delivery"); // Get all selected delivery options as an array
-
-    // Convert the isPopular value to a boolean
+    data.delivery = formData.getAll("delivery");
     data.isPopular = data.isPopular === "true";
-
-    // Convert the id, length and price values to numbers
     data.id = Number(data.id);
     data.length = Number(data.length);
     data.price = Number(data.price);
 
-    // check if course number is already taken
     const storedCourses = JSON.parse(localStorage.getItem("courses"));
     if (storedCourses.find(course => course.number === data.number)) {
         alert("Course number is already taken. Please choose a different number.");
@@ -139,28 +128,19 @@ const displayListOfParticipants = () => {
     addAdminOptionsSection.innerHTML = html;
 
     const listOfParticipants = document.querySelector("#listOfParticipants");
-    
 
-    if (!localStorage.getItem("customers") && customers.length === 0) {
+    const storedCustomers = JSON.parse(localStorage.getItem("customers"));
+    const customersToDisplay = storedCustomers || customers;
+
+    if (customersToDisplay.length === 0) {
         const html = document.createElement("p");
         html.setAttribute("class", "card-course-details");
-        html.innerHTML =`<p>No participants have registered for courses yet.</p>`;
+        html.textContent =`No participants have registered for courses yet.`;
         listOfParticipants.appendChild(html);
+        return;
+    }
 
-    } if (localStorage.getItem("customers")) {
-        const storedCustomers = JSON.parse(localStorage.getItem("customers"));
-        storedCustomers.forEach(customer => {
-            const customerInfo = document.createElement("div");
-            customerInfo.classList.add("card-course-details");
-            customerInfo.innerHTML = `
-                <h4>${customer.firstName} ${customer.lastName}</h4>
-                <p>Email: ${customer.email}</p>
-                <p>Registered Courses: ${customer.courseRegistration.map(course => `${course.title} (${course.attendance})`).join(", ")}</p>
-            `;
-            listOfParticipants.appendChild(customerInfo);
-        });
-    } else {
-        customers.map(customer => {
+    customersToDisplay.forEach(customer => {
         const customerInfo = document.createElement("div");
         customerInfo.classList.add("card-course-details");
         customerInfo.innerHTML = `
@@ -170,8 +150,7 @@ const displayListOfParticipants = () => {
         `;
         listOfParticipants.appendChild(customerInfo);
         });
-    };
-};
+}
 
 addEventListener('DOMContentLoaded', initApp);
 addEventListener('click', displayOptions)

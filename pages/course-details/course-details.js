@@ -1,35 +1,34 @@
 import { getCourse } from "../../data/courses.js"; 
-import { customers, submitRegistrationForm, submitLoginForm } from "../../data/customers.js";
+import { customers, getCustomers, storeCustomers, submitRegistrationForm, submitLoginForm } from "../../data/customers.js";
 
 const detailsArea = document.querySelector('#course-details');
 const enrollmentFormsArea = document.querySelector('#enrollment-forms');
 
 const initApp = () => {
-    const courseTitle = new URLSearchParams(location.search).get('course-title'); // Get the course title from the URL query parameter
-    const course = getCourse(courseTitle); // Get the course details based on the title
+    const courseTitle = new URLSearchParams(location.search).get('course-title'); 
+    const course = getCourse(courseTitle); 
 
-    if (!localStorage.getItem("customers")) {
-        localStorage.setItem("customers", JSON.stringify(customers));
+    if (!getCustomers()) {
+        storeCustomers(customers);
     }
 
-    detailsArea.innerHTML = createDisplay(course); // Display the course details in the details area
+    detailsArea.innerHTML = createDisplay(course); 
 
-    document.addEventListener("click", (event) => { // Listen for click events on the document
+    document.addEventListener("click", (event) => {
         if (event.target.id === "create-account-button") {
             displayRegisterForm(course);
-        } 
-        if (event.target.id === "log-in-button") {
+        } else if (event.target.id === "log-in-button") {
             displayLogInForm(course);
         }
     });
 
     enrollmentFormsArea.addEventListener("submit", (event) => {
-        event.preventDefault(); // Prevent the default form submission behavior
-        const form = event.target; // Get the form that was submitted
+        event.preventDefault(); 
+        const form = event.target; 
         if (form.id === "registration-form") {
-            submitRegistrationForm(form); // Handle registration form submission
+            submitRegistrationForm(form); 
         } else if (form.id === "login-form") {
-            submitLoginForm(form); // Handle login form submission
+            submitLoginForm(form); 
         }
     });
 };
@@ -71,8 +70,6 @@ function displayRegisterForm(course) {
         ?  '<option value="classroom">Classroom</option><option value="distance">Distance</option>'
         :  '<option value="distance">Distance</option>';
 
-        // Implementation for registering for a course
-        // if clicked on "create-account-button" show the registration form with the attendance options
     const html = `
         <form id="registration-form">
             <h3>Register for this course & create an account</h3>

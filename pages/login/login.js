@@ -1,8 +1,8 @@
-import { customers } from "../../data/customers.js";
+import { customers, getCustomers, storeCustomers, createObjectFromFormData } from "../../data/customers.js";
 
 const initApp = () => {
-    if (!localStorage.getItem("customers")) {
-        localStorage.setItem("customers", JSON.stringify(customers));
+    if (!getCustomers()) {
+        storeCustomers(customers);
     }
 }
 
@@ -11,10 +11,9 @@ const loggingIn = (e) => {
 
     const form = document.querySelector("#loggingInForm");
 
-    const formData = new FormData(form); 
-    const data = Object.fromEntries(formData.entries()); 
+    const data = createObjectFromFormData(form);
 
-    const storedCustomers = JSON.parse(localStorage.getItem("customers"));
+    const storedCustomers = getCustomers();
     const customer = storedCustomers.find(customer => customer.email === data.loggingInEmail && customer.password === data.loggingInPassword);
 
     if (!customer) {
