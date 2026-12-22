@@ -131,10 +131,10 @@ export const courses = [
     },
 ];
 
-const storedCourses = JSON.parse(localStorage.getItem("courses"))
+const storedCourses = JSON.parse(localStorage.getItem("courses"));
 
 export const getCourse = (title) => {
-  const course = courses.find((course) => course.title === title);
+  const course = storedCourses.find((course) => course.title === title);
   return course === undefined ? null : course;
 };
 

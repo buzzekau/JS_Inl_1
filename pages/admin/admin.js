@@ -40,9 +40,8 @@ const createAddCourseForm = () => {
         <label for="length">Course Length (days): * </label>
         <input type="number" id="length" name="length" placeholder="30" required>
 
-        <label for="delivery">Course Delivery: * </label>
-        <select id="delivery" name="delivery" required>
-            <option value="">Select delivery method</option>
+        <label for="delivery">Course Delivery (multi-select possible): * </label>
+        <select id="delivery" name="delivery" multiple required>
             <option value="classroom">Classroom</option>
             <option value="distance">Distance</option>
         </select>
@@ -80,6 +79,17 @@ const saveAddCourseForm = (event) => {
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
 
+    // Convert the delivery options to an array
+    data.delivery = [data.delivery];
+
+    // Convert the isPopular value to a boolean
+    data.isPopular = data.isPopular === "true";
+
+    // Convert the id, length and price values to numbers
+    data.id = Number(data.id);
+    data.length = Number(data.length);
+    data.price = Number(data.price);
+
     // check if course number is already taken
     if (courses.find(course => course.number === data.number)) {
         alert("Course number is already taken. Please choose a different number.");
@@ -87,8 +97,6 @@ const saveAddCourseForm = (event) => {
     }
     
     localStorage.setItem("courses", JSON.stringify([...courses, data]));
-
-    courses.push(data); 
 
     form.reset();    
 
