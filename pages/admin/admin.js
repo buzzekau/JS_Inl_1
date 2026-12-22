@@ -141,7 +141,14 @@ const displayListOfParticipants = () => {
 
     const listOfParticipants = document.querySelector("#listOfParticipants");
     
- if (localStorage.getItem("customers")) {
+
+    if (!localStorage.getItem("customers") && customers.length === 0) {
+        const html = document.createElement("p");
+        html.setAttribute("class", "card-course-details");
+        html.innerHTML =`<p>No participants have registered for courses yet.</p>`;
+        listOfParticipants.appendChild(html);
+
+    } if (localStorage.getItem("customers")) {
         const storedCustomers = JSON.parse(localStorage.getItem("customers"));
         storedCustomers.forEach(customer => {
             const customerInfo = document.createElement("div");
