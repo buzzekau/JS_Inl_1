@@ -1,5 +1,5 @@
 import { getCourse } from "../../data/courses.js"; 
-import { submitRegistrationForm, submitLoginForm } from "../../data/customers.js";
+import { customers, submitRegistrationForm, submitLoginForm } from "../../data/customers.js";
 
 const detailsArea = document.querySelector('#course-details');
 const enrollmentFormsArea = document.querySelector('#enrollment-forms');
@@ -7,6 +7,10 @@ const enrollmentFormsArea = document.querySelector('#enrollment-forms');
 const initApp = () => {
     const courseTitle = new URLSearchParams(location.search).get('course-title'); // Get the course title from the URL query parameter
     const course = getCourse(courseTitle); // Get the course details based on the title
+
+    if (!localStorage.getItem("customers")) {
+        localStorage.setItem("customers", JSON.stringify(customers));
+    }
 
     detailsArea.innerHTML = createDisplay(course); // Display the course details in the details area
 
