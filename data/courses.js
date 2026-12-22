@@ -134,8 +134,13 @@ export const courses = [
 const storedCourses = JSON.parse(localStorage.getItem("courses"));
 
 export const getCourse = (title) => {
-  const course = storedCourses.find((course) => course.title === title);
-  return course === undefined ? null : course;
+    let course;
+    if (storedCourses) {
+        course = storedCourses.find((course) => course.title === title);
+    } else {
+        course = courses.find((course) => course.title === title);
+    }
+    return course === undefined ? null : course;
 };
 
 export const listAllCourses = () => {
