@@ -32,26 +32,26 @@ const displayOptions = (event) => {
     }
 }
 
-const displayAddCourseForm = () => {
-    if (!localStorage.getItem("courses")) {
-        localStorage.setItem("courses", JSON.stringify(courses));
-    }
-    
+const displayAddCourseForm = () => {   
     createAddCourseForm();
 }
 
-const createAddCourseForm = () => {
+const createAddCourseForm = () => {    
+    if (!localStorage.getItem("courses")) {
+        localStorage.setItem("courses", JSON.stringify(courses));
+    }
+    const storedCourses = JSON.parse(localStorage.getItem("courses"));
+    const storedCoursesId = storedCourses.length + 1;
+
     const form = document.createElement("form");
-
-    const id = courses.length + 1; 
-
+    
     form.setAttribute("id", "addCourseForm");
     form.innerHTML = `
         <h3>Manage Courses</h3>
         <p>Here you can add a new course.</p>
 
         <label for="id">Course ID (will be auto-generated): * </label>
-        <input type="number" id="id" name="id" value="${id}" required>
+        <input type="number" id="id" name="id" value="${storedCoursesId}" required>
 
         <label for="title">Course Title: * </label>
         <input type="text" id="title" name="title" placeholder="Web History" required>
@@ -103,9 +103,7 @@ const saveAddCourseForm = (event) => {
 
     const formData = new FormData(form);
     const data = Object.fromEntries(formData.entries());
-
-    // Convert the delivery options to an array
-    data.delivery = [data.delivery];
+    data.delivery = formData.getAll("delivery"); // Get all selected delivery options as an array
 
     // Convert the isPopular value to a boolean
     data.isPopular = data.isPopular === "true";
@@ -116,12 +114,13 @@ const saveAddCourseForm = (event) => {
     data.price = Number(data.price);
 
     // check if course number is already taken
-    if (courses.find(course => course.number === data.number)) {
+    const storedCourses = JSON.parse(localStorage.getItem("courses"));
+    if (storedCourses.find(course => course.number === data.number)) {
         alert("Course number is already taken. Please choose a different number.");
         return;
     }
     
-    localStorage.setItem("courses", JSON.stringify([...courses, data]));
+    localStorage.setItem("courses", JSON.stringify([...storedCourses, data]));
 
     form.reset();    
 
